@@ -1,16 +1,11 @@
 # 🧠 AI-Powered Talent Intelligence System
 
-To design and deploy an explainable, semantic AI resume search and talent analytics platform powered by a unified data lakehouse. The system replaces rigid keyword matching with contextual relevance scoring, maps temporal workforce trends, and enables hiring stakeholders to seamlessly build balanced talent pipelines.
+Designed and deployed an explainable, lakehouse-backed semantic AI resume search and talent analytics platform that replaces manual Boolean queries with natural language retrieval while reducing keyword and title bias. Automated end-to-end 6 steps workflows—including candidate discovery, filtering, skill-evidence extraction, side-by-side comparison, compensation benchmarking, and hiring-partner briefs with 3 steps search and synthesis. 
 
-### Project Goals:
-
-Efficiency: Drastically reduce manual screening effort and minimize candidate sourcing time.
-
-Quality & Diversity: Eliminate keyword-based bias to improve diverse candidate discovery and surface higher-quality hires.
-
-Retention: Identify early-stage talent acquisition indicators that correlate with future retention or attrition.
-
-Strategic Insights: Deliver proactive, real-time retention and compensation insights directly to hiring managers to optimize offer competitiveness and workforce stability.
+• Efficiency: Cut manual screening and sourcing cycles through semantic ranking and automated summary generation.
+• Quality & Fairness: Reduced keyword and title-matching bias to surface qualified, diverse candidates on page 1.
+• Retention Signals: Linked early recruiting indicators to downstream attrition risk to flag stability trade-offs earlier.
+• Decision Intelligence: Delivered near-real-time pay-band and retention guidance to hiring managers to strengthen offers and workforce stability.
 
 ---
 
@@ -20,7 +15,7 @@ Traditional Applicant Tracking Systems (ATS) often:
 
 - Rely heavily on keyword matching and missing semantic relevance.
 - Lack transparency in candidate ranking and why someone sits at position 1
-- Require manual resume screening and increase in recruiter effort.
+- Require manual resume screening, search string crafting and increase in recruiter effort.
 - Inconsistent alignment between hiring managers expectations and roles.
 - Provide limited support for talent analytics and decision insights.
 
@@ -36,21 +31,20 @@ The solution combines semantic search, structured feature scoring, cross-encoder
 ## 🔑 Key Capabilities
 
 - 📄 Resume parsing using Databricks AI functions: `ai_parse_document` and `ai_extract`
-- 🧮 Feature based scoring for skills match, experience fit, domain alignment, seniority fit, and location. 
+- 🧮 Feature based fairness scoring for skills match, experience fit, domain alignment, pay competitiveness and long term retention. 
 - 🔍 Semantic search using Sentence BERT embeddings and FAISS VectorDB
 - 🧠 Cross-encoder re-ranking for improved precision and contextual relevance
 - ✨ LLM generated summaries grounded in resume data 
-- 💬 Natural language querying for recruiter friendly interaction with streamlit interface and Genie
-- 📊 Explainable ranking outputs with feature contribution, strengths, gaps and resume evidence
+- 💬 Natural language querying for recruiter friendly interaction using databricksapps and Genie
+- 📊 Explainable ranking outputs with optmimal alignment, strengths, gaps and next steps. 
 
 ---
 
 ## 💼 Business Impact
 
-- ⏱️ Reduces resume screening time significantly
-- 🎯 Improves candidate quality and discovery through context aware matching
-- 🤝 Enhances recruiter trust with explainable retention and career progression outputs
-- 📊 Supports structured hiring decisions using evidences and compensation benchmarking 
+- ⏱️ Reduces resume screening time by 3x via automated insights.
+- 🎯 Improves talent discovery through context aware matching.
+- 🤝 Enhances recruiter trust with explainable evidences, compensation insights and career progression outputs.
 
 ---
 
@@ -99,10 +93,8 @@ The system follows a hybrid architecture combining structured feature scoring, s
 ┌─────────────────────────────────────────┐
 │  Streamlit UI + Genie Interface         │
 │  • Ranked candidates                    │
-│  • Feature scorecards                   │
 │  • Screening questions                  │
 └─────────────────────────────────────────┘
-```
 
 ---
 
@@ -157,13 +149,7 @@ Dimensional Data Modeling:
 
 A candidate-centric dimensional model was designed using structured entities such as:
 
-Candidate Profile
-Resume Master
-Skills
-Education
-Experience
-Embeddings
-Ranking Scores
+Candidate Profile, Resume Master, Skills, Education, Experience, Embeddings and Cross Encoder Scores
 
 ## Phase 2: Resume Processing & Structuring
 
@@ -184,7 +170,7 @@ Transforms unstructured PDFs into queryable structured data:
 
 ## Phase 2: Feature Scoring
 
-The system computes lightweight structured features to measure candidate against a recruiter query.
+The system computes lightweight structured features with fairness gaurdials to measure candidate against a recruiter query.
 
 Feature scores include:
 
@@ -193,8 +179,6 @@ Feature scores include:
 - Seniority fit
 - Education alignment
 - Location match
-
-Weights are assigned based on hiring criteria for different requirements, and the system returns a final structured feature score. This provides interpretable signals before applying semantic ranking or LLM summarization.
 
 ---
 
@@ -244,9 +228,7 @@ This hybrid approach balances explainability, precision, and semantic relevance.
 
 The system leverages the Genie interaction layer for resumes saved in Delta tables and use LLM model with controlled prompt engineering to generate concise, evidence based candidate summaries and recruiter recommendations for frond end streamlit app.
 
-The LLM is used only after scoring and evidence extraction. It does not decide the score.
-
-The summaries are strictly grounded in retrieved resume sections, ensuring high factual accuracy and minimizing hallucinations.
+The LLM is used only after scoring and evidence extraction. It does not decide the score. The summaries are strictly grounded in retrieved resume sections, ensuring high factual accuracy and minimizing hallucinations.
 
 ---
 
@@ -256,7 +238,6 @@ Candidate ranking is decomposed into interpretable components such as:
 
 - Must-have skill coverage
 - Experience fitment
-- Domain fit
 - Location match
 - Education relevance
 - Career trajectory signals
@@ -267,8 +248,7 @@ This allows to clearly understand why a candidate is ranked higher or lower.
 
 ## Resume Evidence
 
-Evidence of skills and experience is generated using only the most relevant retrieved resume segments through semantic search and cross-encoder re-ranking at fingerprint.
-Every statement is traceable to source data.
+Evidence of skills and experience is generated using only the most relevant retrieved resume segments through semantic search and cross-encoder re-ranking at fingerprint. Every statement is traceable to source data.
 Evidence is backed by explicit references to resume sections such as:
 
 - Experience
@@ -283,24 +263,24 @@ This improves transparency, reduce time in evaluating 1000+ resumes and trust in
 
 ## Hiring Signals & Career Trajectory
 
-The system calculates stability metrics from work history (not LLM-generated): average tenure, job transitions, career progression, and stability indicators. These metrics help predict retention and assess long-term reliability.
+The system calculates stability metrics from work history (not LLM-generated): average tenure, job transitions, and stability indicators. These metrics help cross functional team predict retention and assess long-term reliability.
 
 ---
 
-## Recruiter Summaries
+## Recruiter Summaries:
 
-The LLM generates recruiter-friendly summaries that highlight:
+- Optimal alignment
+- Career Trajectory and Skills evidences
+- compensation insights matched for geography, industry and Job level
+-  Highlights gaps and next steps
 
-- Candidate strengths and career progression insights
-- Suggess screening questions
-
-Instead of keyword filtering, this system enables transparent, evidence based candidate evaluation.
+Instead of keyword filtering, this system enables transparent and evidence based talent planning.
 
 ---
 
 # 📊 Evaluation Metrics
 
-The system is evaluated using ranking quality, latency, and factual consistency metrics.
+The system is evaluated using matching quality, latency, and factual consistency metrics.
 
 ## Metrics Used
 
@@ -351,11 +331,12 @@ The following ranking approaches were benchmarked:
 
 <img width="478" height="378" alt="Screenshot 2026-04-27 at 19 11 50" src="https://github.com/user-attachments/assets/517cf875-1622-4416-a2ec-7e2ffae1d89f" />
 
-The cross-encoder achieved the strongest ranking quality, with the highest NDCG and MRR values.
+The cross-encoder achieved the strongest ranking quality, with the highest Precision and MRR values.
 
-An MRR of 1 indicates that the best candidate was ranked first.
+MRR (Mean Reciprocal Rank) measures where the first relevant candidate shows up in the results—it scores 1.0 for #1, 0.5 for #2, and 0.33 for #3. A 0.98 MRR means that across almost every search query, the very first profile on the recruiter's screen is already a strong match, so they don't have to waste time scrolling or doing manual filtering.
 
-The hybrid model improved over semantic search by combining multiple ranking signals, including structured candidate features, semantic relevance, and cross-encoder precision.
+0.90 Precision guarantees the rest of the shortlist holds up—meaning 9 out of every 10 surfaced candidates are genuinely relevant, so recruiters aren't wading through false positives just to find the next good hire
+
 
 ---
 
